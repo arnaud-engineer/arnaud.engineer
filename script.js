@@ -38,6 +38,7 @@ async function navigate(url, addHistoryEntry) {
     document.head.append(...next.head.querySelectorAll(pageMetadata));
     document.querySelector('main').replaceWith(main);
     window.scrollTo(0, 0);
+    queuePortraitFade();
     main.tabIndex = -1;
     main.focus({ preventScroll: true });
   } catch {
@@ -82,6 +83,35 @@ document.addEventListener('click', async (event) => {
 });
 
 window.addEventListener('popstate', () => navigate(location.href, false));
+
+let portraitFrame;
+
+function queuePortraitFade() {
+  if (portraitFrame !== undefined || !document.getElementById('wam')) return;
+  portraitFrame = requestAnimationFrame(() => {
+    portraitFrame = undefined;
+    const portrait = document.getElementById('wam');
+    const sticky = portrait?.closest('#photo-container');
+    if (!sticky) return;
+
+    const image = portrait.getBoundingClientRect();
+    const pin = parseFloat(getComputedStyle(sticky).top);
+    const released = scrollY > 0 && sticky.getBoundingClientRect().top < pin - 1;
+    const fade = released && image.bottom > 0
+      ? Math.min(96, image.height * .24, Math.max(0, innerHeight - image.bottom))
+      : 0;
+    if (fade > 0) portrait.style.setProperty('--portrait-fade', `${fade}px`);
+    else portrait.style.removeProperty('--portrait-fade');
+  });
+}
+
+window.addEventListener('scroll', queuePortraitFade, { passive: true });
+window.addEventListener('resize', queuePortraitFade, { passive: true });
+window.addEventListener('pageshow', queuePortraitFade);
+document.addEventListener('load', (event) => {
+  if (event.target.id === 'wam') queuePortraitFade();
+}, true);
+queuePortraitFade();
 
 const logoHoldDelay = 90;
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');

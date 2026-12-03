@@ -56,6 +56,9 @@ def render_page(layout, translations, language, page, route):
     if page == "legal":
         tags.append('<meta name="robots" content="noindex">')
 
+    if page == "home":
+        tags.append('<link rel="preload" as="image" href="assets/img/wam.webp" fetchpriority="high">')
+
     body = (SOURCE / "pages" / f"{page}.html").read_text()
     document = (
         layout.replace("{{ metadata }}", "\n\t\t\t".join(tags))
@@ -65,6 +68,7 @@ def render_page(layout, translations, language, page, route):
         **translations, "language": language, "routes": LANGUAGES[language],
         "alternates": alternates,
         "labels": {
+            "loading": "Chargement du site" if language == "fr" else "Loading the site",
             "home": "Accueil" if language == "fr" else "Home",
             "portrait": "Portrait d’Arnaud Dupont" if language == "fr" else "Portrait of Arnaud Dupont",
             "resume_preview": "Aperçu du CV d’Arnaud Dupont" if language == "fr" else "Preview of Arnaud Dupont’s résumé",

@@ -4,7 +4,7 @@
 
 		<div id="photo">
 			<div id="photo-container">
-				<img id="wam" alt="{{ labels.portrait }}" src="assets/img/wam.png"/>
+				<img id="wam" alt="{{ labels.portrait }}" src="assets/img/wam.webp" fetchpriority="high"/>
 			</div>
 		</div>
 
@@ -15,18 +15,6 @@
 					<p>{{ home.p1 }}</p>
 					<p>{{ home.p2 }}</p>
 					<p>{{ home.p3 }}</p>
-					<p>{{ home.elsewhere }}</p>
-
-					<div class="intro-links">
-						<div class="intro-links-container">
-							<a class="link" href="https://arnaud.cool" target="_blank">
-								<img alt="" class="link-icon" src="assets/logo/arnaud-cool.svg"> <span class="link-label">arnaud.cool</span>
-							</a>
-							<a class="link" href="https://github.com/arnaud-engineer/" target="_blank">
-								<img alt="" class="link-icon" src="assets/logo/github.svg"> <span class="link-label">github</span>
-							</a>
-						</div>
-					</div>
 				</div>
 			</div>
 
@@ -74,6 +62,7 @@
 		
 
 	<div class="right-col">
+
 
 		<div id="skills" class="frame">
 			<h2>{{ home.skills }}</h2>
@@ -280,6 +269,17 @@
 			</div>
 				
 		</div>
+
+		<a class="frame cool-showcase" href="{{ home.cool_url }}" target="_blank" rel="noopener" aria-labelledby="cool-showcase-title">
+			<div class="cool-showcase-copy">
+				<h2 id="cool-showcase-title">
+					<img class="cool-showcase-logo" src="assets/logo/arnaud-cool.svg" alt="" width="1000" height="991">
+					arnaud.cool
+				</h2>
+				<p>{{ home.cool_description }}</p>
+			</div>
+			<img class="cool-showcase-illustration" src="assets/img/arnaud-cool-bureau.webp" width="960" height="509" alt="{{ home.cool_image }}" decoding="async">
+		</a>
 
 		<div id="see-more">
 			{{ home.further }}<a data-page-link href="{{ routes.cv }}">{{ home.further_resume }}</a>{{ home.further_next }}<a href="https://github.com/arnaud-engineer" target="_blank">{{ home.further_projects }}</a>

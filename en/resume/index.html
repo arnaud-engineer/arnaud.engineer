@@ -13,15 +13,90 @@
 		<!-- RESPONSIVENESS -->
 			<meta name="viewport" content="width=device-width, initial-scale=1.0, shrink-to-fit=no">
 		<!-- CSS -->
-			<link rel="stylesheet" href="/style.css?v=1e41fed8b2a4"/>
+			<style>
+				.page-pending { background: #ffcb00; }
+				.page-pending #app { visibility: hidden; }
+
+				#page-loader { display: none; }
+				.show-page-loader #page-loader {
+					position: fixed;
+					inset: 0;
+					z-index: 100;
+					display: grid;
+					place-content: center;
+					justify-items: center;
+					gap: .4em;
+					background: #ffcb00;
+					color: #111;
+					font: 500 clamp(32px, 5vw, 48px)/.9 "Quicksand", Helvetica, Arial, sans-serif;
+					text-align: center;
+				}
+
+				html:not(.page-pending) #page-loader { pointer-events: none; }
+
+				#page-loader img { width: 2.4em; height: auto; }
+				#page-loader span { transform: rotate(-4deg); }
+
+				@media (prefers-reduced-motion: no-preference) {
+					.show-page-loader #page-loader img {
+						animation: page-loader-spin 1.6s linear infinite;
+					}
+				}
+
+				@keyframes page-loader-spin { to { transform: rotate(360deg); } }
+			</style>
+			<script>
+				const pageLoader = (() => {
+					const root = document.documentElement;
+					let contentReady = false;
+					let stylesReady = false;
+
+					root.classList.add('page-pending');
+					const timer = setTimeout(() => root.classList.add('show-page-loader'), 800);
+
+					function revealPage() {
+						if (!stylesReady || !contentReady) return;
+						clearTimeout(timer);
+						root.classList.remove('page-pending');
+						if (!root.classList.contains('show-page-loader')) return;
+
+						const hideLoader = () => root.classList.remove('show-page-loader');
+						const loader = document.getElementById('page-loader');
+						loader.setAttribute('aria-hidden', 'true');
+						if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+							hideLoader();
+							return;
+						}
+						loader.animate([{ opacity: 1 }, { opacity: 0 }], {
+							duration: 420,
+							easing: 'ease-in-out',
+							fill: 'forwards',
+						}).finished.then(hideLoader, hideLoader);
+					}
+
+					return {
+						styles(link) {
+							link.media = 'all';
+							stylesReady = true;
+							revealPage();
+						},
+						content() {
+							contentReady = true;
+							revealPage();
+						},
+					};
+				})();
+			</script>
+			<link rel="stylesheet" href="/style.css?v=27abc8eaafad" media="print" fetchpriority="high" onload="pageLoader.styles(this)" onerror="pageLoader.styles(this)">
+			<noscript><link rel="stylesheet" href="/style.css?v=27abc8eaafad"></noscript>
 			<!--<link rel="stylesheet" type="text/css" href="print.css" media="print">-->
 			<!--<link rel="stylesheet" type="text/css" href="print.min.css" media="print">-->
 			<link rel="stylesheet" type="text/css" href="/lib/print.min.css">
-			<script defer src="/script.js?v=adc9b2d6c1fc"></script>
+			<script defer src="/script.js?v=7731f9e4a0ca"></script>
 			<link rel="preconnect" href="https://fonts.googleapis.com">
 			<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-			<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500&display=swap" rel="stylesheet">
-			<link href="https://fonts.googleapis.com/css2?family=Dongle:wght@300&display=swap" rel="stylesheet">
+			<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+			<noscript><link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500&display=swap" rel="stylesheet"></noscript>
 
 
 			<link rel="apple-touch-icon" sizes="57x57" href="/assets/favicon/apple-icon-57x57.png">
@@ -44,6 +119,10 @@
 	</head>
 
 	<body>
+		<div id="page-loader" role="status" aria-label="Loading the site">
+			<img src="/assets/logo/arnaud-engineer.svg" alt="" width="100" height="100">
+			<span aria-hidden="true">&nbsp;arnaud<br>.engineer</span>
+		</div>
 		<div id="app">
 
 			<header id="pageHeader">
@@ -130,6 +209,7 @@
 
 </section>
 			</main>
+			<script>pageLoader.content();</script>
 
 			<!-- -------------------------------------------------------------- -->
 

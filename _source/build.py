@@ -64,7 +64,11 @@ def render_page(layout, translations, language, page, route):
     document = substitute(document, {
         **translations, "language": language, "routes": LANGUAGES[language],
         "alternates": alternates,
-        "labels": {"home": "Accueil" if language == "fr" else "Home"},
+        "labels": {
+            "home": "Accueil" if language == "fr" else "Home",
+            "portrait": "Portrait d’Arnaud Dupont" if language == "fr" else "Portrait of Arnaud Dupont",
+            "resume_preview": "Aperçu du CV d’Arnaud Dupont" if language == "fr" else "Preview of Arnaud Dupont’s résumé",
+        },
     })
     document = re.sub(r'((?:src|href)=")(assets/|lib/|style\.css")', r"\1/\2", document)
     return "\n".join(line.rstrip() for line in document.splitlines()).rstrip() + "\n"

@@ -4,38 +4,40 @@
 		<!-- ENCODAGE -->
 			<meta charset="utf-8" />
 		<!-- PAGE INFO -->
-			<title>arnaud.engineer</title>
+			<title>Arnaud Dupont, ingénieur logiciel</title>
+			<meta name="description" content="Arnaud Dupont, ingénieur logiciel spécialisé en développement full stack, validation, support et gestion de projets.">
+			<link rel="canonical" href="https://arnaud.engineer/">
+			<link rel="alternate" hreflang="fr" href="https://arnaud.engineer/">
+			<link rel="alternate" hreflang="en" href="https://arnaud.engineer/en/">
+			<link rel="alternate" hreflang="x-default" href="https://arnaud.engineer/">
 		<!-- RESPONSIVENESS -->
 			<meta name="viewport" content="width=device-width, initial-scale=1.0, shrink-to-fit=no">
 		<!-- CSS -->
-			<link rel="stylesheet" href="style.css"/>
+			<link rel="stylesheet" href="/style.css?v=1e41fed8b2a4"/>
 			<!--<link rel="stylesheet" type="text/css" href="print.css" media="print">-->
 			<!--<link rel="stylesheet" type="text/css" href="print.min.css" media="print">-->
-			<link rel="stylesheet" type="text/css" href="lib/print.min.css">
-		<!-- JavaScript (ORDER : https://support.freshmarketer.com/support/solutions/articles/50000001426-synchronous-and-asynchronous-script-execution )-->
-			<script src="https://cdn.jsdelivr.net/npm/vue@2/dist/vue.js"></script>
-			<script src="https://printjs-4de6.kxcdn.com/print.min.js"></script>
-			<script src="script.js"></script>
+			<link rel="stylesheet" type="text/css" href="/lib/print.min.css">
+			<script defer src="/script.js?v=adc9b2d6c1fc"></script>
 			<link rel="preconnect" href="https://fonts.googleapis.com">
 			<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-			<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500&display=swap" rel="stylesheet"> 
-			<link href="https://fonts.googleapis.com/css2?family=Dongle:wght@300&display=swap" rel="stylesheet"> 
+			<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500&display=swap" rel="stylesheet">
+			<link href="https://fonts.googleapis.com/css2?family=Dongle:wght@300&display=swap" rel="stylesheet">
 
 
-			<link rel="apple-touch-icon" sizes="57x57" href="assets/favicon/apple-icon-57x57.png">
-			<link rel="apple-touch-icon" sizes="60x60" href="assets/favicon/apple-icon-60x60.png">
-			<link rel="apple-touch-icon" sizes="72x72" href="assets/favicon/apple-icon-72x72.png">
-			<link rel="apple-touch-icon" sizes="76x76" href="assets/favicon/apple-icon-76x76.png">
-			<link rel="apple-touch-icon" sizes="114x114" href="assets/favicon/apple-icon-114x114.png">
-			<link rel="apple-touch-icon" sizes="120x120" href="assets/favicon/apple-icon-120x120.png">
-			<link rel="apple-touch-icon" sizes="144x144" href="assets/favicon/apple-icon-144x144.png">
-			<link rel="apple-touch-icon" sizes="152x152" href="assets/favicon/apple-icon-152x152.png">
-			<link rel="apple-touch-icon" sizes="180x180" href="assets/favicon/apple-icon-180x180.png">
-			<link rel="icon" type="image/png" sizes="192x192"  href="assets/favicon/android-icon-192x192.png">
-			<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon/favicon-32x32.png">
-			<link rel="icon" type="image/png" sizes="96x96" href="assets/favicon/favicon-96x96.png">
-			<link rel="icon" type="image/png" sizes="16x16" href="assets/favicon/favicon-16x16.png">
-			<link rel="manifest" href="assets/favicon/manifest.json">
+			<link rel="apple-touch-icon" sizes="57x57" href="/assets/favicon/apple-icon-57x57.png">
+			<link rel="apple-touch-icon" sizes="60x60" href="/assets/favicon/apple-icon-60x60.png">
+			<link rel="apple-touch-icon" sizes="72x72" href="/assets/favicon/apple-icon-72x72.png">
+			<link rel="apple-touch-icon" sizes="76x76" href="/assets/favicon/apple-icon-76x76.png">
+			<link rel="apple-touch-icon" sizes="114x114" href="/assets/favicon/apple-icon-114x114.png">
+			<link rel="apple-touch-icon" sizes="120x120" href="/assets/favicon/apple-icon-120x120.png">
+			<link rel="apple-touch-icon" sizes="144x144" href="/assets/favicon/apple-icon-144x144.png">
+			<link rel="apple-touch-icon" sizes="152x152" href="/assets/favicon/apple-icon-152x152.png">
+			<link rel="apple-touch-icon" sizes="180x180" href="/assets/favicon/apple-icon-180x180.png">
+			<link rel="icon" type="image/png" sizes="192x192"  href="/assets/favicon/android-icon-192x192.png">
+			<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon/favicon-32x32.png">
+			<link rel="icon" type="image/png" sizes="96x96" href="/assets/favicon/favicon-96x96.png">
+			<link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon/favicon-16x16.png">
+			<link rel="manifest" href="/assets/favicon/manifest.json">
 			<meta name="msapplication-TileColor" content="#ffffff">
 			<meta name="msapplication-TileImage" content="assets/favicon/ms-icon-144x144.png">
 			<meta name="theme-color" content="#ffffff">
@@ -43,35 +45,41 @@
 
 	<body>
 		<div id="app">
-			<noscript>JavaScript is currently disabled on your browser, to enhanced your browsing experience you should activate it : <a href="https://www.enable-javascript.com">see how</a></noscript>
 
 			<header id="pageHeader">
 
 				<div id="alert-container">
 					<div id="alert">
-						<a id="alert-text" v-bind:onclick="header.banner_url">
-							{{ header.banner }}
+						<a id="alert-text" data-page-link href="/cv/">
+							à la recherche d&#x27;un nouveau poste :-)
 						</a>
 					</div>
 				</div>
 
 				<div id="header-container">
 					<div id="header-home-button">
-						<a id="home-button" onclick="openPage('home.html');">
-							<img id="site-logo" src="assets/logo/arnaud-engineer.svg"/>
-							<h1 id="site-logo-text">&nbsp;arnaud<br/>.engineer</h1>
-						</a>
+						<div id="home-brand">
+							<div id="logo-disc">
+								<a id="logo-link" draggable="false" data-page-link href="/" aria-label="Accueil">
+									<img id="site-logo" draggable="false" alt="" src="/assets/logo/arnaud-engineer.svg"/>
+								</a>
+								<span id="logo-grip" aria-hidden="true"></span>
+							</div>
+							<a id="home-button" draggable="false" data-page-link href="/">
+								<h1 id="site-logo-text">&nbsp;arnaud<br/>.engineer</h1>
+							</a>
+						</div>
 					</div>
 
 					<div id="header-buttons-container">
 						<div id="header-buttons">
-							<!--<a class="header-button" href="blog.html">blog</a>-->
-							<a class="header-button" onclick="openPage('cv.html');">{{ header.resume }}</a>
-							<!--<a class="header-button" href="prestations.html">prestations</a>-->
-							<!--<a class="header-button" onclick="openPage('projects.html');">projects</a>-->
+
+							<a class="header-button" data-page-link href="/cv/">cv</a>
+
+
 							<a class="header-button" href="https://github.com/arnaud-engineer" target="_blank">github</a>
-							<!--<a class="header-button" href="https://arnaud.cool" target="_blank">.cool</a>-->
-							<a class="header-button" onclick="openPage('contact.html');">{{ header.contact }}</a>
+
+							<a class="header-button" data-page-link href="/contact/">contact</a>
 						</div>
 					</div>
 				</div>
@@ -80,45 +88,334 @@
 
 			<!-- ------------------------ MAIN CONTENT ------------------------ -->
 
-			<div id="loading-content"></div>
+			<main>
+<section class="home-page">
 
-			<main></main>
+	<div class="left-col">
+
+		<div id="photo">
+			<div id="photo-container">
+				<img id="wam" src="/assets/img/wam.png"/>
+			</div>
+		</div>
+
+		<div id="intro">
+			<div id="text-intro" class="frame">
+				<div class="content">
+					<h2>ingénieur logiciel &quot;couteau suisse&quot;</h2>
+					<p>Bonjour, je suis Arnaud Dupont, un ingénieur logiciel spécialisé en dev full stack et gestion de projets (validation, support et pilotage).</p>
+					<p> Je peux intervenir à toutes les étapes de vos missions : du recueil des besoins au recettage, dans des PME comme des grands groupes.</p>
+					<p> J&#x27;aime tenter de nouvelles choses. N&#x27;hésitez donc pas à me contacter !</p>
+					<p>Je fais aussi des expériences cools sur</p>
+
+					<div class="intro-links">
+						<div class="intro-links-container">
+							<a class="link" href="https://arnaud.cool" target="_blank">
+								<img class="link-icon" src="/assets/logo/arnaud-cool.svg"> <span class="link-label">arnaud.cool</span>
+							</a>
+							<a class="link" href="https://github.com/arnaud-engineer/" target="_blank">
+								<img class="link-icon" src="/assets/logo/github.svg"> <span class="link-label">github</span>
+							</a>
+						</div>
+					</div>
+				</div>
+			</div>
+
+			<div id="open-to" class="frame">
+				<h2>disponible pour</h2>
+
+				<div class="content">
+
+					<div class="icon-box">
+						<div class="icon-box-logo">
+							<img src="/assets/icons/hire.svg">
+						</div>
+						<span class="icon-box-name">embauche</span>
+					</div>
+
+					<div class="icon-box">
+						<div class="icon-box-logo">
+							<img src="/assets/icons/prestations.svg">
+						</div>
+						<span class="icon-box-name">prestations</span>
+					</div>
+
+					<div class="icon-box">
+						<div class="icon-box-logo">
+							<img src="/assets/icons/volunteer.svg">
+						</div>
+						<span class="icon-box-name">bénévolat</span>
+					</div>
+
+					<div class="icon-box">
+						<div class="icon-box-logo">
+							<img src="/assets/icons/chat.svg">
+						</div>
+						<span class="icon-box-name">échanger</span>
+					</div>
+
+				</div>
+
+			</div>
+
+		</div>
+
+	</div>
+
+
+
+	<div class="right-col">
+
+		<div id="skills" class="frame">
+			<h2>principales compétences</h2>
+
+			<div class="content">
+
+				<div class="icon-box">
+					<div class="icon-box-logo">
+						<img src="/assets/icons/architect.svg">
+					</div>
+					<span class="icon-box-name">conception</span>
+				</div>
+
+				<div class="icon-box">
+					<div class="icon-box-logo">
+						<img src="/assets/icons/back-end.svg">
+					</div>
+					<span class="icon-box-name">dev full stack</span>
+				</div>
+
+				<div class="icon-box">
+					<div class="icon-box-logo">
+						<img src="/assets/icons/project-manager.svg">
+					</div>
+					<span class="icon-box-name">gestion de projets</span>
+				</div>
+
+				<div class="icon-box">
+					<div class="icon-box-logo">
+						<img src="/assets/icons/excel.svg">
+					</div>
+					<span class="icon-box-name">excel/vba</span>
+				</div>
+
+				<div class="icon-box">
+					<div class="icon-box-logo">
+						<img src="/assets/icons/quality.svg">
+					</div>
+					<span class="icon-box-name">validation</span>
+				</div>
+
+				<div class="icon-box">
+					<div class="icon-box-logo">
+						<img src="/assets/icons/support.svg">
+					</div>
+					<span class="icon-box-name">support</span>
+				</div>
+
+				<div class="icon-box">
+					<div class="icon-box-logo">
+						<img src="/assets/icons/documentation.svg">
+					</div>
+					<span class="icon-box-name">documentation</span>
+				</div>
+
+				<div class="icon-box">
+					<div class="icon-box-logo">
+						<img src="/assets/icons/afterwork-planner.svg">
+					</div>
+					<span class="icon-box-name">planifier l&#x27;afterwork</span>
+				</div>
+
+			</div>
+		</div>
+
+		<div id="stack">
+			<div id="main-stack" class="frame">
+
+				<h2>stack</h2>
+
+				<div class="content">
+
+					<div class="icon-box">
+						<div class="icon-box-logo">
+							<img src="/assets/logo/javascript.svg">
+						</div>
+						<span class="icon-box-name">Vanilla JS</span>
+					</div>
+
+					<div class="icon-box">
+						<div class="icon-box-logo">
+							<img src="/assets/logo/css.svg">
+						</div>
+						<span class="icon-box-name">CSS 3</span>
+					</div>
+
+					<div class="icon-box">
+						<div class="icon-box-logo">
+							<img src="/assets/logo/vuejs.svg">
+						</div>
+						<span class="icon-box-name">Vue.js</span>
+					</div>
+
+					<div class="icon-box">
+						<div class="icon-box-logo">
+							<img src="/assets/logo/nodejs.svg">
+						</div>
+						<span class="icon-box-name">Node.js</span>
+					</div>
+
+				</div>
+
+			</div>
+			<div id="second-stack" class="frame">
+				<h2>j&#x27;utilise aussi</h2>
+
+				<div class="content">
+
+					<div class="icon-box">
+						<div class="icon-box-logo">
+							<img src="/assets/logo/sharepoint.svg">
+						</div>
+						<span class="icon-box-name">SharePoint</span>
+					</div>
+
+					<div class="icon-box">
+						<div class="icon-box-logo">
+							<img src="/assets/logo/dotnet.svg">
+						</div>
+						<span class="icon-box-name">ASP.NET</span>
+					</div>
+
+					<div class="icon-box">
+						<div class="icon-box-logo">
+							<img src="/assets/logo/shell.svg">
+						</div>
+						<span class="icon-box-name">Shell/PowerShell</span>
+					</div>
+
+					<div class="icon-box">
+						<div class="icon-box-logo">
+							<img src="/assets/logo/testlink.svg">
+						</div>
+						<span class="icon-box-name">Testlink</span>
+					</div>
+
+				</div>
+			</div>
+		</div>
+
+
+
+		<div id="positions" class="frame">
+			<h2>ils me font confiance</h2>
+
+			<div class="content">
+
+				<a class="icon-box" href="https://www.flowbird.group/" target="_blank">
+					<div class="icon-box-logo">
+						<img src="/assets/logo/flowbird.svg">
+					</div>
+					<span class="icon-box-name">Flowbird</span>
+				</a>
+
+				<a class="icon-box" href="https://capgemini-engineering.com" target="_blank">
+					<div class="icon-box-logo">
+						<img src="/assets/logo/capgemini.svg">
+					</div>
+					<span class="icon-box-name">Capgemini Engineering</span>
+				</a>
+
+				<a class="icon-box" href="https://www.ekilog.fr/" target="_blank">
+					<div class="icon-box-logo">
+						<img src="/assets/logo/ekilog.svg">
+					</div>
+					<span class="icon-box-name">Ekilog</span>
+				</a>
+
+				<a class="icon-box" href="https://asmodee.fr/" target="_blank">
+					<div class="icon-box-logo">
+						<img src="/assets/logo/asmodee.svg">
+					</div>
+					<span class="icon-box-name">Asmodee</span>
+				</a>
+
+				<a class="icon-box" href="https://www.harlequin.fr/" target="_blank">
+					<div class="icon-box-logo">
+						<img src="/assets/logo/harlequin.svg">
+					</div>
+					<span class="icon-box-name">Harlequin</span>
+				</a>
+
+				<a class="icon-box" href="https://www.comgest.com/fr" target="_blank">
+					<div class="icon-box-logo">
+						<img src="/assets/logo/comgest.svg">
+					</div>
+					<span class="icon-box-name">Comgest</span>
+				</a>
+
+				<a class="icon-box" href="https://www.stellantis.com/fr" target="_blank">
+					<div class="icon-box-logo">
+						<img src="/assets/logo/stellantis.svg">
+					</div>
+					<span class="icon-box-name">Stellantis</span>
+				</a>
+
+				<a class="icon-box" href="https://www.ge.com/power" target="_blank">
+					<div class="icon-box-logo">
+						<img src="/assets/logo/ge.svg">
+					</div>
+					<span class="icon-box-name">GE Power</span>
+				</a>
+
+			</div>
+
+		</div>
+
+		<div id="see-more">
+			pour plus de détails, vous pouvez consulter mon <a data-page-link href="/cv/">cv</a> ou parcourir mes <a href="https://github.com/arnaud-engineer" target="_blank">projets personnels</a>
+		</div>
+	</div>
+
+
+</section>
+			</main>
 
 			<!-- -------------------------------------------------------------- -->
 
 			<footer>
 				<div id="footer-container">
 					<section id="elsewhere">
-						<h2>{{ footer.elsewhere }}</h2>
+						<h2>voir aussi</h2>
 						<ul>
 							<li><a href="https://arnaud.cool" target="_blank">arnaud.cool</a></li>
 							<li><a href="https://github.com/arnaud-engineer" target="_blank">github</a></li>
 						</ul>
-						
+
 					</section>
 
 					<section id="contact-me">
-						<h2>{{ footer.contact }}</h2>
+						<h2>contact</h2>
 						<ul>
 							<li><a href="mailto:contact@arnaud.engineer">contact@arnaud.engineer</a></li>
 							<li><a href="https://www.linkedin.com/in/arnaud-engineer/" target="_blank">linkedin</a></li>
 						</ul>
-						
+
 					</section>
 
 					<section id="other-mentions">
-						<h2>{{ footer.about }}</h2>
+						<h2>à propos</h2>
 						<ul>
-							<li><a onclick="changeLanguage('EN');">EN</a> | <a onclick="changeLanguage('FR');">FR</a></li>
-							<li><a onclick="openPage('legal.html');">{{ footer.legal }}</a></li>
+							<li><a data-page-link href="/en/" lang="en" hreflang="en">EN</a> | <a data-page-link href="/" lang="fr" hreflang="fr">FR</a></li>
+							<li><a data-page-link href="/mentions-legales/">mentions légales</a></li>
 						</ul>
-						
+
 					</section>
 
 					<section id="ownership">
-						<img src="assets/logo/copyleft.svg" class="copyleft"/> arnaud dupont<br/>
-						{{ footer.sources_verb }}<a href="https://github.com/arnaud-engineer/arnaud.engineer" target="_blank">{{ footer.sources_link_name }}</a><br/>
-						{{ footer.licence_verb }} <a href="https://www.mozilla.org/media/MPL/2.0/index.48a3fe23ed13.txt" target="_blank">{{ footer.licence_link_name }}</a>
+						<img src="/assets/logo/copyleft.svg" alt="" class="copyleft"/> arnaud dupont<br/>
+						voir <a href="https://github.com/arnaud-engineer/arnaud.engineer" target="_blank">sources</a><br/>
+						sous  <a href="https://www.mozilla.org/media/MPL/2.0/index.48a3fe23ed13.txt" target="_blank">mozilla public licence</a>
 					</section>
 				</div>
 			</footer>

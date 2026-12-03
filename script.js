@@ -1,315 +1,267 @@
-var pageTitlePrefix = "arnaud.engineer";
-var pageTitleSeparator = " - ";
-var pageTitleDefault = "swiss-knife software engineer";
-var pageTitleName = "";
-var pageFile = "home.html";
+const pageMetadata = 'meta[name="description"], meta[name="robots"], link[rel="canonical"], link[rel="alternate"][hreflang]';
+let pendingNavigation;
+let printLibrary;
 
-var appLanguage = "EN";
-var appTexts;
-var appTexts_FR;
-var appTexts_EN;
+async function navigate(url, addHistoryEntry) {
+  pendingNavigation?.abort();
+  const controller = new AbortController();
+  pendingNavigation = controller;
 
-var mainVueApp;
-var pageVueApp;
+  try {
+    const response = await fetch(url, { signal: controller.signal });
+    if (!response.ok) throw new Error('Page unavailable');
 
-/* ======================================================================
-	CV PAGE
-   ====================================================================== */
+    const next = new DOMParser().parseFromString(await response.text(), 'text/html');
+    if (controller.signal.aborted) return;
 
-	/**
-	 * Determine the mobile operating system.
-	 * This function returns one of 'iOS', 'Android', 'Windows Phone', or 'unknown'.
-	 *
-	 * @returns {String}
-	 */
+    const main = next.querySelector('main');
+    const header = next.querySelector('#pageHeader');
+    const footer = next.querySelector('footer');
+    if (!main || !header || !footer) throw new Error('Invalid page');
 
-	 /*
-	function getMobileOperatingSystem() {
-	  var userAgent = navigator.userAgent || navigator.vendor || window.opera;
+    if (addHistoryEntry) history.pushState(null, '', url);
 
-		if (/android/i.test(userAgent)) {
-			return "Android";
-		}
+    if (document.documentElement.lang !== next.documentElement.lang) {
+      header.querySelector('#logo-disc').classList.add('logo-interactive');
+      document.querySelector('#pageHeader').replaceWith(header);
+      document.querySelector('footer').replaceWith(footer);
+      document.documentElement.lang = next.documentElement.lang;
+    } else {
+      for (const languageLink of document.querySelectorAll('footer a[hreflang]')) {
+        const alternate = footer.querySelector(`a[hreflang="${languageLink.hreflang}"]`);
+        languageLink.setAttribute('href', alternate.getAttribute('href'));
+      }
+    }
 
-		// iOS detection from: http://stackoverflow.com/a/9039885/177710
-		if (/iPad|iPhone|iPod/.test(userAgent) && !window.MSStream) {
-			return "iOS";
-		}
-
-		return "unknown";
-	}
-
-
-	function cvPdfToImgTest()
-	{
-		if(getMobileOperatingSystem() === "Android" || getMobileOperatingSystem() === "iOS")
-		{
-			var view = document.getElementById("pdf-view");
-			var pdf = document.getElementById("pdf");
-			pdf.parentNode.removeChild(pdf);
-
-			var div = document.createElement("div");
-			div.id = "pdf";
-
-			var img = document.createElement("img");
-			img.src = "assets/CV_Arnaud.jpg";
-			img.id = "innerPDF";
-
-			div.appendChild(img);
-			view.appendChild(div);
-		}
-	}
-*/
-
-
-
-/* OTHERS */
-
-
-/* SRC : https://stackoverflow.com/questions/36921947/read-a-server-side-file-using-javascript */
-function loadFile(filePath)
-{
-	var result = null;
-	var xmlhttp = new XMLHttpRequest();
-	xmlhttp.open("GET", filePath, false);
-	xmlhttp.send();
-	if (xmlhttp.status==200) {
-		result = xmlhttp.responseText;
-	}
-	return result;
+    document.title = next.title;
+    document.head.querySelectorAll(pageMetadata).forEach((tag) => tag.remove());
+    document.head.append(...next.head.querySelectorAll(pageMetadata));
+    document.querySelector('main').replaceWith(main);
+    window.scrollTo(0, 0);
+    main.tabIndex = -1;
+    main.focus({ preventScroll: true });
+  } catch {
+    if (!controller.signal.aborted) {
+      if (addHistoryEntry) location.assign(url);
+      else location.reload();
+    }
+  } finally {
+    if (pendingNavigation === controller) pendingNavigation = undefined;
+  }
 }
 
-
-/* TODO :to test and improve */
-function waitForElement(elementId, callBack){
-	window.setTimeout(function(){
-		var element = document.getElementById(elementId);
-		if(element){
-			callBack(elementId, element);
-		} else{
-			waitForElement(elementId, callBack);
-		}
-	} , 500)
+function loadPrintLibrary() {
+  printLibrary ??= new Promise((resolve, reject) => {
+    const script = document.createElement('script');
+    script.src = 'https://printjs-4de6.kxcdn.com/print.min.js';
+    script.addEventListener('load', resolve, { once: true });
+    script.addEventListener('error', reject, { once: true });
+    document.head.append(script);
+  });
+  return printLibrary;
 }
 
+document.addEventListener('click', async (event) => {
+  if (event.defaultPrevented || event.button !== 0 ||
+      event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
 
+  const link = event.target.closest('a[data-page-link], a[data-print]');
+  if (!link || link.target || link.origin !== location.origin) return;
 
-function reloadApp(pageContentUrl) {
-	file = loadFile("index.html");
-	document.getElementById("loading-content").innerHTML = file;
-	waitForElement("#loading-content",function(){
-		console.log("done");
-	});
-	document.getElementsByTagName("html")[0].innerHTML = document.getElementById("loading-content").innerHTML;
-	document.getElementById("loading-content").innerHTML = "";
-
-	window.scrollTo(-1000, -1000);
-}
-
-
-function openPage(pageContentUrl) {
-	var file;
-	var content;
-
-	reloadPageVue();
-
-	if(pageContentUrl != "" || pageContentUrl != null) {
-		file = loadFile("pages/" + pageContentUrl);
-	}
-	else { /* default = home */
-		file = loadFile("pages/home.html");
-	}
-
-	document.getElementById("loading-content").innerHTML = file;
-
-	waitForElement("#loading-content",function(){
-		console.log("done");
-	});
-	pageFile = pageContentUrl;
-
-/*
-	if(pageContentUrl == "cv.html")
-		cvPdfToImgTest();
-*/
-	document.getElementsByTagName("main")[0].innerHTML = document.getElementById("loading-content").innerHTML;
-	document.getElementById("loading-content").innerHTML = "";
-
-	if(pageContentUrl == "contact.html") {
-		pageTitleName = pageVueApp.contact.doc_title;
-	}
-	else if(pageContentUrl == "cv.html") {
-		pageTitleName = pageVueApp.resume.doc_title;
-	}
-	else if(pageContentUrl == "legal.html") {
-		pageTitleName = pageVueApp.legal.doc_title;
-	}
-	else {
-		pageTitleName = pageVueApp.home.doc_title;
-	}
-
-	document.title = pageTitlePrefix + pageTitleSeparator + pageTitleName;
-
-	reloadPageVue();
-
-	window.scrollTo(-1000, -1000);
-}
-
-
-
-/*
-async function readJSON(path) {
-	const response = await fetch(path);
-	const json = await response.json();
-	return json;
-}
-*/
-
-
-function printResume()
-{ printJS({printable:window.location.href + pageVueApp.resume.resume_pdf, type:'pdf'}); }
-
-function printPortfolio()
-{ printJS({printable:window.location.href + pageVueApp.resume.portfolio_pdf, type:'pdf'}); }
-
-
-function changeLanguage(lang) {
-	if(lang == "FR") { appLanguage = "FR";}
-	else { appLanguage = "EN";}
-	getTexts();
-	reloadApp();
-	openPage(pageFile);
-	reloadMainVue();
-	reloadPageVue();
-}
-
-function getTexts() {
-	if(appLanguage == "FR") { appTexts = appTexts_FR; }
-	else { appTexts = appTexts_EN; }
-	
-}
-
-function loadTexts() {
-
-	let jsonFile = "texts/en.json"; //default
-	let request = new XMLHttpRequest();
-	request.open("GET", jsonFile, false);
-	request.send(null)
-	appTexts_EN = JSON.parse(request.responseText);
-
-	jsonFile = "texts/fr.json"; //default
-	request = new XMLHttpRequest();
-	request.open("GET", jsonFile, false);
-	request.send(null)
-	appTexts_FR = JSON.parse(request.responseText);
-}
-
-function reloadMainVue() {
-	mainVueApp = new Vue({
-		el: '#app',
-		data: {
-			header: {
-				resume: appTexts.header.resume,
-				contact: appTexts.header.contact,
-				banner: appTexts.header.banner,
-				banner_url: appTexts.header.banner_url
-			},
-			footer: {
-				elsewhere: appTexts.footer.elsewhere,
-				contact: appTexts.footer.contact,
-				about: appTexts.footer.about,
-				legal: appTexts.footer.legal,
-				sources_verb: appTexts.footer.sources_verb,
-				sources_link_name: appTexts.footer.sources_link_name,
-				licence_verb: appTexts.footer.licence_verb,
-				licence_link_name: appTexts.footer.licence_link_name
-			},
-		},
-	});
-}
-
-function reloadPageVue() {
-	pageVueApp = new Vue({
-		el: 'main',
-		data: {
-			home: {
-				doc_title: appTexts.home.doc_title,
-				title: appTexts.home.title,
-					p1: appTexts.home.p1,
-					p2: appTexts.home.p2,
-					p3: appTexts.home.p3,
-					elsewhere: appTexts.home.elsewhere,
-				open: appTexts.home.open,
-					hire: appTexts.home.hire,
-					prestations: appTexts.home.prestations,
-					volunteering: appTexts.home.volunteering,
-					discuss: appTexts.home.discuss,
-				skills: appTexts.home.skills,
-					conception: appTexts.home.conception,
-					dev: appTexts.home.dev,
-					projects: appTexts.home.projects,
-					excel: appTexts.home.excel,
-					validation: appTexts.home.validation,
-					support: appTexts.home.support,
-					doc: appTexts.home.doc,
-					afterwork: appTexts.home.afterwork,
-				stack: appTexts.home.stack,
-				second_stack: appTexts.home.second_stack,
-				trust: appTexts.home.trust,
-				further: appTexts.home.further,
-					further_resume: appTexts.home.further_resume,
-					further_next: appTexts.home.further_next,
-					further_projects: appTexts.home.further_projects
-			},
-
-			resume: {
-				doc_title: appTexts.resume.doc_title,
-				title: appTexts.resume.title,
-				p: appTexts.resume.p,
-				resume: appTexts.resume.resume,
-				portfolio: appTexts.resume.portfolio,
-				download: appTexts.resume.download,
-				print: appTexts.resume.print,
-				resume_pdf: appTexts.resume.resume_pdf,
-				resume_img: appTexts.resume.resume_img,
-				portfolio_pdf: appTexts.resume.portfolio_pdf
-			},
-
-			contact: {
-				doc_title: appTexts.contact.doc_title,
-				title: appTexts.contact.title,
-				job: appTexts.contact.job,
-				elsewhere: appTexts.contact.elsewhere
-			},
-
-			legal: {
-				doc_title: appTexts.legal.doc_title,
-				editor: appTexts.legal.editor,
-				host: appTexts.legal.host,
-				policy: appTexts.legal.policy,
-				p1: appTexts.legal.p1,
-				p2: appTexts.legal.p2
-			}
-		},
-	});
-}
-
-
-document.addEventListener('DOMContentLoaded', function(event)
-{
-	// BROWSER LANGUAGE DETECTION
-	var language_detection = navigator.language || navigator.userLanguage;
-	if(language_detection.includes("fr")) {
-		appLanguage = "FR";
-	} /* Default : EN */
-
-	// TEXTS LOADING
-
-	loadTexts();
-	getTexts();
-
-	reloadMainVue();
-
-	openPage("home.html");
+  event.preventDefault();
+  if (link.hasAttribute('data-print')) {
+    try {
+      await loadPrintLibrary();
+      window.printJS({ printable: link.href, type: 'pdf' });
+    } catch {
+      location.assign(link.href);
+    }
+  } else if (link.href !== location.href || pendingNavigation) {
+    navigate(link.href, true);
+  }
 });
 
+window.addEventListener('popstate', () => navigate(location.href, false));
 
+const logoHoldDelay = 90;
+const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+let logoPress;
+let suppressLogoClickUntil = 0;
+let logoInertia;
+
+document.querySelector('#logo-disc')?.classList.add('logo-interactive');
+
+function pointerAngle(event, center) {
+  const x = event.clientX - center.x;
+  const y = event.clientY - center.y;
+  return x === 0 && y === 0 ? undefined : Math.atan2(y, x);
+}
+
+function showLogoAngle(logo, angle) {
+  logo.style.transform = `rotate(${angle}deg)`;
+}
+
+function freezeLogo(press) {
+  const { logo } = press;
+  if (!logo.isConnected) return;
+
+  // Sample the painted orientation before removing the hover animation or stopping inertia.
+  const transform = new DOMMatrixReadOnly(getComputedStyle(logo).transform);
+  cancelAnimationFrame(logoInertia);
+  const bounds = press.grip.getBoundingClientRect();
+  press.center = { x: bounds.left + bounds.width / 2, y: bounds.top + bounds.height / 2 };
+  press.radius = Math.min(bounds.width, bounds.height) / 2;
+  press.pointerAngle = pointerAngle(press, press.center);
+  press.angle = Math.atan2(transform.b, transform.a) * 180 / Math.PI;
+  press.lastMove = performance.now();
+  press.velocity = 0;
+  press.samples = [{
+    time: press.lastMove, angle: press.angle, x: press.clientX, y: press.clientY,
+  }];
+  logo.classList.replace('logo-coasting', 'logo-controlled');
+  logo.classList.add('logo-controlled');
+  showLogoAngle(logo, press.angle);
+  press.grip.setPointerCapture(press.pointerId);
+}
+
+function startLogoDrag(press) {
+  press.held = true;
+  press.grip.classList.add('logo-held');
+}
+
+document.addEventListener('pointerdown', (event) => {
+  if (event.button !== 0 || !event.isPrimary) return;
+  suppressLogoClickUntil = 0;
+  const grip = event.target.closest('#logo-grip');
+  if (!grip) return;
+  const logo = grip.parentElement.querySelector('#site-logo');
+
+  const press = {
+    logo, grip, pointerId: event.pointerId, clientX: event.clientX, clientY: event.clientY,
+  };
+  logoPress = press;
+  freezeLogo(press);
+  press.timer = setTimeout(() => startLogoDrag(press), logoHoldDelay);
+});
+
+function moveLogo(press, event) {
+  const angle = pointerAngle(event, press.center);
+  if (angle === undefined) return;
+  const previousAngle = press.pointerAngle ?? angle;
+  press.pointerAngle = angle;
+  const delta = Math.atan2(Math.sin(angle - previousAngle), Math.cos(angle - previousAngle));
+  const degrees = delta * 180 / Math.PI;
+  const now = event.timeStamp;
+  press.angle += degrees;
+  const samples = press.samples;
+  samples.push({ time: now, angle: press.angle, x: event.clientX, y: event.clientY });
+  while (samples.length > 2 && samples[1].time < now - 80) samples.shift();
+
+  const first = samples[0];
+  const angularTravel = press.angle - first.angle;
+  const duration = Math.max(4, now - first.time);
+  if (Math.abs(angularTravel) >= 1) press.direction = Math.sign(angularTravel);
+
+  // Keep the tangential speed as the pointer moves beyond the rim.
+  const radialX = first.x - press.center.x;
+  const radialY = first.y - press.center.y;
+  const radius = Math.hypot(radialX, radialY);
+  const tangentTravel = radius > 0
+    ? (radialX * (event.clientY - first.y) - radialY * (event.clientX - first.x)) / radius
+    : 0;
+  const lever = Math.max(press.radius / 2, Math.min(radius, press.radius));
+  const rimTravel = tangentTravel / lever * 180 / Math.PI;
+  const launchTravel = Math.max(Math.abs(angularTravel), rimTravel * (press.direction ?? 0));
+  press.velocity = Math.min(3.2, launchTravel / duration);
+  press.lastMove = now;
+}
+
+const logoMoveEvent = 'onpointerrawupdate' in window ? 'pointerrawupdate' : 'pointermove';
+document.addEventListener(logoMoveEvent, (event) => {
+  const press = logoPress;
+  if (press?.pointerId !== event.pointerId) return;
+
+  if (!press.held && Math.hypot(event.clientX - press.clientX, event.clientY - press.clientY) >= 5) {
+    clearTimeout(press.timer);
+    startLogoDrag(press);
+  }
+
+  const previousAngle = press.angle;
+  const samples = event.getCoalescedEvents?.();
+  for (const sample of samples?.length ? samples : [event]) moveLogo(press, sample);
+  if (press.angle !== previousAngle) showLogoAngle(press.logo, press.angle);
+});
+
+function releaseLogo(event) {
+  const press = logoPress;
+  if (press?.pointerId !== event.pointerId) return;
+  logoPress = undefined;
+  clearTimeout(press.timer);
+  if (press.held) suppressLogoClickUntil = performance.now() + 500;
+  const { logo } = press;
+  press.grip.classList.remove('logo-held');
+  const releasedAt = performance.now();
+  const age = releasedAt - press.lastMove;
+  const speed = event.type === 'pointerup'
+    ? press.velocity * Math.max(0, 1 - age / 100)
+    : 0;
+
+  function finish() {
+    logo.classList.remove('logo-coasting');
+    if (!logo.closest('#home-brand').matches(':hover')) logo.classList.remove('logo-controlled');
+  }
+
+  const initialAngle = press.angle;
+  const nearestUpright = Math.round(initialAngle / 360) * 360;
+  const direction = press.direction || Math.sign(nearestUpright - initialAngle) || 1;
+  // Choose an upright position ahead of the disc, near its natural stopping point.
+  const forwardAngle = direction * initialAngle;
+  const firstUpright = Math.ceil(forwardAngle / 360);
+  const projectedUpright = Math.round((forwardAngle + speed * 420) / 360);
+  const stopAngle = direction * Math.max(firstUpright, projectedUpright) * 360;
+  const distance = stopAngle - initialAngle;
+
+  if (reducedMotion.matches || distance === 0) {
+    showLogoAngle(logo, stopAngle);
+    finish();
+    return;
+  }
+
+  // The cubic ease-out starts at 3 × distance / duration and ends at zero.
+  // Only a near-stationary release needs a minimum speed to return upright.
+  const launchSpeed = Math.max(speed, 0.35);
+  const duration = 3 * Math.abs(distance) / launchSpeed;
+  function coast(now) {
+    if (!logo.isConnected) return;
+    const progress = Math.min((now - releasedAt) / duration, 1);
+    const eased = 1 - (1 - progress) ** 3;
+    showLogoAngle(logo, progress === 1 ? stopAngle : initialAngle + distance * eased);
+    if (progress === 1) finish();
+    else logoInertia = requestAnimationFrame(coast);
+  }
+
+  logo.classList.add('logo-coasting');
+  logoInertia = requestAnimationFrame(coast);
+}
+
+document.addEventListener('pointerup', releaseLogo);
+document.addEventListener('pointercancel', releaseLogo);
+document.addEventListener('lostpointercapture', releaseLogo);
+document.addEventListener('pointerout', (event) => {
+  const home = event.target.closest('#home-brand');
+  if (!home || home.contains(event.relatedTarget)) return;
+  const logo = home.querySelector('#site-logo');
+  if (logoPress?.logo !== logo && !logo.classList.contains('logo-coasting')) logo.classList.remove('logo-controlled');
+});
+document.addEventListener('dragstart', (event) => {
+  if (event.target.closest('#home-brand')) event.preventDefault();
+});
+document.addEventListener('contextmenu', (event) => {
+  if (event.target.closest('#logo-grip') && logoPress) event.preventDefault();
+});
+document.addEventListener('click', (event) => {
+  const grip = event.target.closest('#logo-grip');
+  if (!grip || event.defaultPrevented) return;
+  if (event.detail && performance.now() < suppressLogoClickUntil) return;
+  grip.parentElement.querySelector('#logo-link').click();
+});

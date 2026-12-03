@@ -210,9 +210,9 @@
 			{ transform: rotate(-4deg); margin: auto; margin-left: calc(1.5 * var(--header-space)); }
 			
 				#header-home-button:hover
-				{ transform: scale(1.12) rotate(-8deg);}
+				{ transform: scale(1.12) rotate(-4deg);}
 
-			a#home-button
+			#home-brand
 			{
 				/* POSITION */
 				height: 100%;
@@ -221,10 +221,31 @@
 				/* DISPLAY */
 				display: flex;
 				/* EFFECTS*/
+				user-select: none;
+				-webkit-user-select: none;
 				cursor: pointer;
 
 				animation:	slide-in-top .4s ease-out .35s both;
 			}
+
+				#logo-disc { position: relative; }
+				#logo-link { display: flex; }
+
+				#logo-grip
+				{
+					position: absolute;
+					inset: 0;
+					border-radius: 50%;
+					cursor: pointer;
+					touch-action: none;
+					-webkit-touch-callout: none;
+					pointer-events: none;
+				}
+
+				#logo-disc.logo-interactive #logo-grip { pointer-events: auto; }
+				#logo-grip.logo-held { cursor: grabbing; }
+
+				a#home-button { display: flex; }
 
 				img#site-logo
 				{
@@ -233,15 +254,27 @@
 					/* EFFECTS */
 					border-radius: 50%;
 					box-shadow: var(--default-box-shadow);
+					/* Pointer and inertia updates already set the angle for each frame. */
+					transition: none;
+					touch-action: none;
+					user-select: none;
+					-webkit-user-select: none;
+					-webkit-touch-callout: none;
+					-webkit-user-drag: none;
 				}
 
-					#home-button:hover img#site-logo
+					#home-brand:hover img#site-logo:not(.logo-controlled)
 					{
-						transform: rotate(36000deg);
-						transition: transform 160s linear;
+						animation: logo-hover-spin 1.6s linear infinite;
 					}
 
-				#site-logo-text
+					@keyframes logo-hover-spin
+					{
+						from { transform: rotate(0deg); }
+						to { transform: rotate(360deg); }
+					}
+
+			#site-logo-text
 				{
 					/* POSITION */
 					width: 100%;
@@ -253,7 +286,7 @@
 					line-height: 0.9;
 				}
 
-					#home-button:hover h1#site-logo-text
+					#home-brand:hover h1#site-logo-text
 					{ filter: invert(100%); }
 
 
@@ -334,7 +367,7 @@
 
 		main a:hover
 		{
-			transform: scale(1.12) rotate(-8deg);
+			transform: scale(1.12) rotate(-4deg);
 		}
 
 
